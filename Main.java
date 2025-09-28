@@ -1,331 +1,295 @@
-import java.util.Arrays;
-import java.util.InputMismatchException;
-import java.util.Scanner;
 
+public static void main(String[] args) {
+    test lab = new test();
+    Scanner input = new Scanner(System.in);
 
-public class Main {
-    public static void main(String[] args) {
-        Test lab1Method = new Test();
-        while (true) {
-            try {
-                Scanner scanner = new Scanner(System.in);
-                System.out.println("Меню заданий:\n" +
-                        "Задание 1. Методы\n" +
-                        "1. Сумма знаков\n" +
-                        "2. Есть ли позитив\n" +
-                        "3. Большая буква\n" +
-                        "4. Делитель\n" +
-                        "5. Многократный вызов\n" +
-                        "Задание 2. Условие\n" +
-                        "6. Безопасное деление\n" +
-                        "7. Строка сравнения\n" +
-                        "8. Тройная сумма\n" +
-                        "9. Возраст\n" +
-                        "10. Вывод дней недели\n" +
-                        "Задание 3. Циклы\n" +
-                        "11. Числа наоборот\n" +
-                        "12. Степень числа\n" +
-                        "13. Одинаковость\n" +
-                        "14. Левый треугольник\n" +
-                        "15. Угадайка\n" +
-                        "Задание 4. Массивы\n" +
-                        "16. Поиск последнего значения\n" +
-                        "17. Добавление в массив\n" +
-                        "18. Реверс\n" +
-                        "19. Объединение\n" +
-                        "20. Удалить негатив\n" +
-                        "=====================\n" +
-                        "0. Выход\n");
+    System.out.println("=== ПРОЦЕДУРНОЕ ПРОГРАММИРОВАНИЕ ===");
 
-                System.out.print("Введите номер задания, которое нужно запустить: ");
-                int task_menu = scanner.nextInt();
-                System.out.println();
+    while (true) {
+        System.out.println("\nВыберите метод для демонстрации:");
+        System.out.println("1 - Задание 1: Методы");
+        System.out.println("2 - Задание 2: Условия");
+        System.out.println("3 - Задание 3: Циклы");
+        System.out.println("4 - Задание 4: Массивы");
+        System.out.println("0 - Выход");
+        System.out.print("Ваш выбор: ");
 
-                if (task_menu == 0) {
-                    break;
+        int choice = lab.getValidInt(input, 0, 4);
+
+        if (choice == 0) {
+            System.out.println("Выход из программы...");
+            break;
+        }
+
+        switch (choice) {
+            case 1:
+                demoTask1(lab, input);
+                break;
+            case 2:
+                demoTask2(lab, input);
+                break;
+            case 3:
+                demoTask3(lab, input);
+                break;
+            case 4:
+                demoTask4(lab, input);
+                break;
+        }
+    }
+
+    input.close();
+}
+
+// ========== МЕТОДЫ ДЕМОНСТРАЦИИ С ПРОВЕРКАМИ ==========
+
+private static void demoTask1(test lab, Scanner input) {
+    while (true) {
+        System.out.println("\n=== ЗАДАНИЕ 1: МЕТОДЫ ===");
+        System.out.println("Выберите конкретное задание:");
+        System.out.println("1 - Сумма знаков");
+        System.out.println("2 - Есть ли позитив");
+        System.out.println("3 - Большая буква");
+        System.out.println("4 - Делитель");
+        System.out.println("5 - Многократный вызов");
+        System.out.println("0 - Назад в главное меню");
+        System.out.print("Ваш выбор: ");
+
+        int subChoice = lab.getValidInt(input, 0, 5);
+
+        if (subChoice == 0) break;
+
+        switch (subChoice) {
+            case 1:
+                System.out.print("Введите число: ");
+                int num1 = lab.getValidInt(input);
+                System.out.println("Сумма последних знаков числа равна: " + lab.sumLastNums(num1));
+                break;
+            case 2:
+                System.out.print("Введите число: ");
+                int num2 = lab.getValidInt(input);
+                System.out.println("Ответ:" + lab.isPositive(num2));
+                break;
+            case 3:
+                char ch = lab.getValidChar(input, "Введите символ: ");
+                System.out.println("Ответ:" + lab.isUpperCase(ch));
+                break;
+            case 4:
+                System.out.print("Введите первое число: ");
+                int a = lab.getValidInt(input);
+                System.out.print("Введите второе число: ");
+                int b = lab.getValidInt(input);
+                System.out.println("Ответ: " + lab.isDivisor(a, b));
+                break;
+            case 5:
+                System.out.print("Введите первое число: ");
+                int result = lab.getValidInt(input) % 10; // начинаем с последней цифры первого числа
+                System.out.print("Введите второе число: ");
+                result = lab.lastNumSum(result, lab.getValidInt(input));
+                System.out.print("Введите третье число: ");
+                result = lab.lastNumSum(result, lab.getValidInt(input));
+                System.out.print("Введите четвертое число: ");
+                result = lab.lastNumSum(result, lab.getValidInt(input));
+                System.out.print("Введите пятое число: ");
+                result = lab.lastNumSum(result, lab.getValidInt(input));
+                System.out.println("Итоговый результат: " + result);
+                break;
+            default:
+                System.out.println("Неверный выбор!");
+        }
+    }
+}
+
+private static void demoTask2(test lab, Scanner input) {
+    while (true) {
+        System.out.println("\n=== ЗАДАНИЕ 2: УСЛОВИЯ ===");
+        System.out.println("Выберите конкретное задание:");
+        System.out.println("1 - Безопасное деление");
+        System.out.println("2 - Строка сравнения");
+        System.out.println("3 - Тройная сумма");
+        System.out.println("4 - Возраст");
+        System.out.println("5 - Вывод дней недели");
+        System.out.println("0 - Назад в главное меню");
+        System.out.print("Ваш выбор: ");
+
+        int subChoice = lab.getValidInt(input, 0, 5);
+
+        if (subChoice == 0) break;
+
+        switch (subChoice) {
+            case 1:
+                System.out.print("Введите делимое: ");
+                int x = lab.getValidInt(input);
+                System.out.print("Введите делитель: ");
+                int y = lab.getValidInt(input);
+                System.out.println("Ответ: " + lab.safeDiv(x, y));
+                break;
+            case 2:
+                System.out.print("Введите первое число: ");
+                int num1 = lab.getValidInt(input);
+                System.out.print("Введите второе число: ");
+                int num2 = lab.getValidInt(input);
+                System.out.println("Ответ: " + lab.makeDecision(num1, num2));
+                break;
+            case 3:
+                System.out.print("Введите первое число: ");
+                int a = lab.getValidInt(input);
+                System.out.print("Введите второе число: ");
+                int b = lab.getValidInt(input);
+                System.out.print("Введите третье число: ");
+                int c = lab.getValidInt(input);
+                System.out.println("Ответ: " + lab.sum3(a, b, c));
+                break;
+            case 4:
+                int age = lab.getNonNegativeInt(input, "Введите возраст(≥0): ");
+                System.out.println("Ответ: " + lab.age(age));
+                break;
+            case 5:
+                System.out.print("Введите день недели: ");
+                input.nextLine();
+                String day = input.nextLine();
+                if (day.trim().isEmpty()) {
+                    System.out.println("Ошибка: введена пустая строка!");
+                } else {
+                    System.out.println("Выбран день:\"" + day + "\"");
+                    lab.printDays(day);
                 }
+                break;
+            default:
+                System.out.println("Неверный выбор!");
+        }
+    }
+}
 
-                switch (task_menu) {
-                    case 1:
-                        // Сумма знаков
-                        System.out.println("Складываем последние 2 цифры числа 'x' между собой!");
-                        int x;
-                        String xStr;
+private static void demoTask3(test lab, Scanner input) {
+    while (true) {
+        System.out.println("\n=== ЗАДАНИЕ 3: ЦИКЛЫ ===");
+        System.out.println("Выберите конкретное задание:");
+        System.out.println("1 - Числа наоборот");
+        System.out.println("2 - Степень числа");
+        System.out.println("3 - Одинаковость");
+        System.out.println("4 - Левый треугольник");
+        System.out.println("5 - Угадайка");
+        System.out.println("0 - Назад в главное меню");
+        System.out.print("Ваш выбор: ");
 
-                        while (true) {
-                            System.out.print("Введите целое число x (длина числа >= 2): ");
-                            x = scanner.nextInt();
-                            xStr = Integer.toString(x);
+        int subChoice = lab.getValidInt(input, 0, 5);
 
-                            if (xStr.length() < 2) {
-                                System.out.println("Ошибка: Длина числа должна быть >= 2. Попробуйте снова.\n");
-                            } else {
-                                break;
-                            }
-                        }
-                        System.out.println("Сумма двух последних чисел заданного числа " + x + ": " + lab1Method.sumLastNums(x));
-                        System.out.println();
-                        break;
+        if (subChoice == 0) break;
 
-                    case 2:
-                        // Есть ли позитив
-                        System.out.println("Определяем, является ли число положительным или нет! (true/false)");
-                        System.out.print("Введите целое число x: ");
-                        int y = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.isPositive(y));
-                        System.out.println();
-                        break;
+        switch (subChoice) {
+            case 1:
+                System.out.print("Введите число(>=0): ");
+                int num1 = lab.getNonNegativeInt(input,  "");
+                System.out.println("Ответ: " + lab.reverseListNums(num1));
+                break;
+            case 2:
+                System.out.print("Введите основание: ");
+                int base = lab.getValidInt(input);
+                int exponent = lab.getNonNegativeInt(input, "Введите степень (≥0): ");
+                System.out.println("Ответ: " + lab.pow(base, exponent));
+                break;
+            case 3:
+                System.out.print("Введите число: ");
+                int num2 = lab.getValidInt(input);
+                System.out.println("Ответ: " + lab.equalNum(num2));
+                break;
+            case 4:
+                int size = lab.getPositiveInt(input, "Введите размер для треугольника(>0): ");
+                System.out.println("Ответ:");
+                lab.leftTriangle(size);
+                break;
+            case 5:
+                System.out.println("Запуск игры Угадайка:");
+                lab.guessGame();
+                break;
+            default:
+                System.out.println("Неверный выбор!");
+        }
+    }
+}
 
-                    case 3:
-                        // Большая буква
-                        System.out.println("Определяем, является ли буква заглавной или нет! (true/false)");
-                        System.out.print("Введите букву: ");
-                        char letter = scanner.next().charAt(0);
-                        System.out.println("Ответ: " + lab1Method.isUpperCase(letter));
-                        System.out.println();
-                        break;
+private static void demoTask4(test lab, Scanner input) {
+    // Создание массива для всех заданий
+    int size = lab.getPositiveInt(input, "Введите размер массива (>0): ");
+    int[] arr = new int[size];
 
-                    case 4:
-                        // Делитель
-                        System.out.println("Определяем, делится ли одно число на другое нацело или нет! (true/false)");
-                        System.out.println("Введите целые числа a и b через Enter: ");
-                        System.out.print("a: ");
-                        int a = scanner.nextInt();
-                        System.out.print("b: ");
-                        int b = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.isDivisor(a, b));
-                        System.out.println();
-                        break;
+    System.out.println("Введите элементы массива:");
+    for (int i = 0; i < size; i++) {
+        System.out.print("Элемент " + i + ": ");
+        arr[i] = lab.getValidInt(input); // любые числа
+    }
 
-                    case 5:
-                        // Многократный вызов
-                        System.out.println("Складываем последние цифры 5 чисел между собой!");
-                        System.out.println("Введите целые числа a и b через Enter: ");
-                        int i = 1;
-                        System.out.println(i + ")");
-                        i += 1;
-                        System.out.print("a: ");
-                        int a2 = scanner.nextInt();
-                        System.out.print("b: ");
-                        int b2 = scanner.nextInt();
-                        int result = lab1Method.lastNumSum(a2, b2);
-                        System.out.println("Ответ: " + result);
-                        while (i != 5) {
-                            System.out.println(i + ")");
-                            System.out.print("Введите ещё одно число: ");
-                            b2 = scanner.nextInt();
-                            System.out.println("Ответ: " + lab1Method.lastNumSum(result, b2));
-                            result = lab1Method.lastNumSum(result, b2);
-                            i += 1;
-                        }
-                        System.out.println();
-                        break;
+    while (true) {
+        System.out.println("\n=== ЗАДАНИЕ 4: МАССИВЫ ===");
+        System.out.println("Выберите конкретное задание:");
+        System.out.println("1 - Поиск последнего значения");
+        System.out.println("2 - Добавление в массив");
+        System.out.println("3 - Реверс");
+        System.out.println("4 - Объединение");
+        System.out.println("5 - Удалить негатив");
+        System.out.println("0 - Назад в главное меню");
+        System.out.print("Ваш выбор: ");
 
-                    case 6:
-                        // Безопасное деление
-                        System.out.println("Делим два числа между собой!");
-                        System.out.println("Введите целые числа x и y через Enter: ");
-                        System.out.print("x: ");
-                        int x2 = scanner.nextInt();
-                        System.out.print("y: ");
-                        int y2 = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.safeDiv(x2, y2));
-                        System.out.println();
-                        break;
+        int subChoice = lab.getValidInt(input, 0, 5);
 
-                    case 7:
-                        // Строка сравнения
-                        System.out.println("Сравниваем два числа между собой!");
-                        System.out.println("Введите целые числа x и y через Enter: ");
-                        System.out.print("x: ");
-                        int x3 = scanner.nextInt();
-                        System.out.print("y: ");
-                        int y3 = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.makeDecision(x3, y3));
-                        System.out.println();
-                        break;
+        if (subChoice == 0) break;
 
-                    case 8:
-                        // Тройная сумма
-                        System.out.println("Определяем, получится ли сложив два числа получить третье!");
-                        System.out.println("Введите целые числа x, y и z через Enter: ");
-                        System.out.print("x: ");
-                        int x4 = scanner.nextInt();
-                        System.out.print("y: ");
-                        int y4 = scanner.nextInt();
-                        System.out.print("z: ");
-                        int z = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.sum3(x4, y4, z));
-                        System.out.println();
-                        break;
-
-                    case 9:
-                        // Возраст
-                        System.out.println("Определяем какое слово (год/года/лет) будет стоять после вашего числа!");
-                        System.out.print("Введите целое число x: ");
-                        int userAge = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.age(userAge));
-                        System.out.println();
-                        break;
-
-                    case 10:
-                        // Вывод дней недели
-                        System.out.println("Выводим названия дней недели!");
-                        System.out.print("Введите день недели: ");
-                        scanner.nextLine();
-                        String week = scanner.nextLine();
-                        lab1Method.printDays(week);
-                        System.out.println();
-                        break;
-
-                    case 11:
-                        // Числа наоборот
-                        System.out.println("Выводим строки от числа x до 0!");
-                        System.out.print("Введите число x: ");
-                        int reverseNum = scanner.nextInt();
-                        System.out.println("Ответ: ");
-                        lab1Method.reverseListNums(reverseNum);
-                        System.out.println();
-                        break;
-
-                    case 12:
-                        // Степень числа
-                        System.out.println("Возводим число 'x' в степень 'y'!");
-                        System.out.print("Введите число x: ");
-                        int normal = scanner.nextInt();
-                        System.out.print("Введите число y: ");
-                        int exponent = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.pow(normal, exponent));
-                        System.out.println();
-                        break;
-
-                    case 13:
-                        // Одинаковость
-                        System.out.println("Определяем, все ли цифры в числе 'x' одинаковые!");
-                        System.out.print("Введите число x: ");
-                        int same = scanner.nextInt();
-                        System.out.println("Ответ: " + lab1Method.equalNum(same));
-                        System.out.println();
-                        break;
-
-                    case 14:
-                        // Левый треугольник
-                        System.out.println("Строим треугольник из звёздочек!");
-                        System.out.print("Введите число x: ");
-                        int triangle = scanner.nextInt();
-                        System.out.println("Ответ: ");
-                        lab1Method.leftTriangle(triangle);
-                        System.out.println();
-                        break;
-
-                    case 15:
-                        // Угадайка
-                        System.out.println("Играем в угадайку!");
-                        lab1Method.guessGame();
-                        System.out.println();
-                        break;
-
-                    case 16:
-                        // Поиск последнего значения
-                        System.out.println("Находим последний индекс вхождения числа 'x' в массив!");
-                        System.out.print("Введите длину массива: ");
-                        int user_lenght = scanner.nextInt();
-                        int[] user_array = new int[user_lenght];
-
-                        System.out.print("Введите элементы массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array[el] = scanner.nextInt();
-                        }
-
-                        System.out.print("Введите число x: ");
-                        int user_num = scanner.nextInt();
-                        System.out.println("Индекс вашего числа в массиве: " + lab1Method.findLast(user_array, user_num));
-                        System.out.println();
-                        break;
-
-                    case 17:
-                        // Добавление в массив
-                        System.out.println("Вставляем ваше число 'x' на выбранное вами место в массиве!");
-                        System.out.print("Введите длину массива: ");
-                        user_lenght = scanner.nextInt();
-                        user_array = new int[user_lenght];
-
-                        System.out.print("Введите элементы массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array[el] = scanner.nextInt();
-                        }
-
-                        System.out.print("Введите число x: ");
-                        user_num = scanner.nextInt();
-
-                        System.out.print("Введите индекс числа в массиве на месте которого будет стоять число 'x': ");
-                        int pos = scanner.nextInt();
-                        System.out.println("Исходный массив: " + Arrays.toString(user_array));
-                        System.out.println("Новый массив с заменой числа: " + Arrays.toString(lab1Method.add(user_array, user_num, pos)));
-                        System.out.println();
-                        break;
-
-                    case 18:
-                        // Реверс
-                        System.out.println("Делаем ваш массив задом наперёд!");
-                        System.out.print("Введите длину массива: ");
-                        user_lenght = scanner.nextInt();
-                        user_array = new int[user_lenght];
-
-                        System.out.print("Введите элементы массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array[el] = scanner.nextInt();
-                        }
-
-                        System.out.println("Исходный массив: " + Arrays.toString(user_array));
-                        System.out.print("Массив задом-наперёд: ");
-                        lab1Method.reverse(user_array);
-                        System.out.println("\n");
-                        break;
-
-                    case 19:
-                        // Объединение
-                        System.out.println("Склеиваем два ваших массива в один!");
-                        System.out.print("Введите длину массива: ");
-                        user_lenght = scanner.nextInt();
-                        user_array = new int[user_lenght];
-                        int[] user_array2 = new int[user_lenght];
-
-                        System.out.print("Введите элементы первого массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array[el] = scanner.nextInt();
-                        }
-
-                        System.out.print("Введите элементы второго массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array2[el] = scanner.nextInt();
-                        }
-
-                        System.out.println("Ваш новый массив: " + Arrays.toString(lab1Method.concat(user_array, user_array2)));
-                        System.out.println();
-                        break;
-
-                    case 20:
-                        // Удалить негатив
-                        System.out.println("Убираем отрицательные числа из вашего массива!");
-                        System.out.print("Введите длину массива: ");
-                        user_lenght = scanner.nextInt();
-                        user_array = new int[user_lenght];
-
-                        System.out.print("Введите элементы массива через пробел: ");
-                        for (int el = 0; el < user_lenght; el++) {
-                            user_array[el] = scanner.nextInt();
-                        }
-
-                        System.out.println("Ваш новый массив: " + Arrays.toString(lab1Method.deleteNegative(user_array)));
-                        System.out.println();
+        switch (subChoice) {
+            case 1:
+                // findLast - поиск любого числа
+                System.out.print("Введите число для поиска (findLast): ");
+                int searchNum = lab.getValidInt(input);
+                System.out.println("findLast(arr, " + searchNum + "): " + lab.findLast(arr, searchNum));
+                break;
+            case 2:
+                // add - добавление любого числа
+                System.out.print("Введите число для добавления (add): ");
+                int addNum = lab.getValidInt(input);
+                int position = lab.getValidPosition(input, arr.length, "Введите позицию для добавления: ");
+                int[] newArray = lab.add(arr, addNum, position);
+                System.out.print("Новый массив: ");
+                for (int num : newArray) {
+                    System.out.print(num + " ");
                 }
-            }
-
-            catch(InputMismatchException e){
-                System.out.println("Вы должны ввести только целое число!");
                 System.out.println();
-            }
+                break;
+            case 3:
+                // reverse - реверс массива с любыми числами
+                int[] arrCopy = arr.clone();
+                lab.reverse(arrCopy);
+                System.out.print("Реверс массива: ");
+                for (int num : arrCopy) {
+                    System.out.print(num + " ");
+                }
+                System.out.println();
+                break;
+            case 4:
+                // concat - объединение массивов с любыми числами
+                int size2 = lab.getNonNegativeInt(input, "Введите размер второго массива (≥0): ");
+                int[] arr2 = new int[size2];
+                System.out.println("Введите элементы второго массива:");
+                for (int i = 0; i < size2; i++) {
+                    System.out.print("Элемент " + i + ": ");
+                    arr2[i] = lab.getValidInt(input);
+                }
+                int[] concatArray = lab.concat(arr, arr2);
+                System.out.print("Объединенный массив: ");
+                for (int num : concatArray) {
+                    System.out.print(num + " ");
+                }
+                System.out.println();
+                break;
+            case 5:
+                // deleteNegative - работа с отрицательными числами
+                int[] positiveArray = lab.deleteNegative(arr);
+                System.out.print("Массив без отрицательных: ");
+                for (int num : positiveArray) {
+                    System.out.print(num + " ");
+                }
+                System.out.println();
+                break;
+            default:
+                System.out.println("Неверный выбор!");
         }
     }
 }
