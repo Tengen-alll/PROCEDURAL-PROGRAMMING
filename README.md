@@ -19,17 +19,10 @@
 
 ````
 public int sumLastNums(int x) {
-    int i = 2;
-    int y = 0;
-    int result = 0;
-    while (i != 0) {
-        i -= 1;
-        y = x % 10;
-        x /= 10;
-        result += y;
+        int lastDigit = x % 10;
+        int secondLastDigit = (x / 10) % 10;
+        return lastDigit + secondLastDigit;
     }
-    return result;
-}
 ````
 
 **Пример работы:**
@@ -51,9 +44,9 @@ public int sumLastNums(int x) {
 **Код реализации:**
 
 ````
-public boolean isPositive(int x) {
-    return x > 0;
-}
+    public boolean isPositive(int x) {
+        return x > 0;
+    }
 ````
 **Пример работы:**
 ````
@@ -72,9 +65,9 @@ public boolean isPositive(int x) {
 **Код реализации:**
 
 ````
-public boolean isUpperCase(char x) {
-    return Character.isUpperCase(x);
-}
+    public boolean isUpperCase(char x) {
+        return x >= 'A' && x <= 'Z';
+    }
 ````
 **Пример работы:**        
 
@@ -98,14 +91,9 @@ public boolean isUpperCase(char x) {
 **Код реализации:**
 
 ```
-public boolean isDivisor(int a, int b) {
-    try {
-        return a % b == 0 || b % a == 0;
+    public boolean isDivisor(int a, int b) {
+        return (a != 0 && b % a == 0) || (b != 0 && a % b == 0);
     }
-    catch (ArithmeticException e) {
-        return false;
-    }
-}
 ```
 **Пример работы:**
 ````
@@ -132,9 +120,9 @@ b: 7
 **Код реализации:**
 
 ````
-public int lastNumSum(int a, int b) {
-    return a % 10 + b % 10;
-}
+    public int lastNumSum(int a, int b) {
+        return (Math.abs(a) % 10) + (Math.abs(b) % 10);
+    }
 ````
 **Пример работы:**
 
@@ -172,12 +160,12 @@ b: 12
 **Код реализации:**
 
 ```
-public double safeDiv(int x, int y) {
-    if (y == 0) {
-        return y;
+    public double safeDiv(int x, int y) {
+        if (y == 0) {
+            return 0;
+        }
+        return (double) x / y;
     }
-    return (double) x / y;
-}
 ```
 **Пример работы:**
 ```
@@ -199,17 +187,15 @@ y: 0
 **Код реализации:**
 
 ```
-public String makeDecision(int x, int y) {
-    if (x > y) {
-        return x + ">" + y;
+    public String makeDecision(int x, int y) {
+        if (x < y) {
+            return x + "<" + y;
+        } else if (x > y) {
+            return x + ">" + y;
+        } else {
+            return x + "==" + y;
+        }
     }
-    else if (x < y) {
-        return x + "<" + y;
-    }
-    else {
-        return x + "==" + y;
-    }
-}
 ```
 **Пример работы:**
 
@@ -232,9 +218,9 @@ y: 6
 **Код реализации:**
 
 ```
-public boolean sum3(int x, int y, int z) {
-    return x + y == z || x + z == y || y + z == x;
-}
+    public boolean sum3(int x, int y, int z) {
+        return x + y == z || x + z == y || y + z == x;
+    }
 ```
 **Пример работы:**
 ```
@@ -265,17 +251,19 @@ z: 3
 **Код реализации:**
 
 ```
-public String age(int x) {
-    if (x % 10 == 1 & x != 11) {
-        return x + " год";
+    public String age(int x) {
+        int lastDigit = x % 10;
+        int lastTwoDigits = x % 100;
+
+        if (lastDigit == 1 && lastTwoDigits != 11) {
+            return x + " год";
+        } else if ((lastDigit == 2 || lastDigit == 3 || lastDigit == 4) &&
+                (lastTwoDigits < 12 || lastTwoDigits > 14)) {
+            return x + " года";
+        } else {
+            return x + " лет";
+        }
     }
-    else if (x % 10 == 2 || x % 10 == 3 || x % 10 == 4 & x != 12 & x != 13 & x != 14) {
-        return x + " года";
-    }
-    else {
-        return x + " лет";
-    }
-}
 ```
 **Пример работы:**
 ```
@@ -302,20 +290,27 @@ public String age(int x) {
 **Код реализации:**
 
 ```
-public void printDays(String x) {
-    switch (x) {
-        case "понедельник": System.out.println("понедельник");
-        case "вторник": System.out.println("вторник");
-        case "среда": System.out.println("среда");
-        case "четверг": System.out.println("четверг");
-        case "пятница": System.out.println("пятница");
-        case "суббота": System.out.println("суббота");
-        case "воскресенье": System.out.println("воскресенье"); break;
-        default:
-            System.out.println("Это не день недели!");
-            break;
+    public void printDays(String x) {
+        switch (x.toLowerCase()) {
+            case "понедельник":
+                System.out.println("понедельник");
+            case "вторник":
+                System.out.println("вторник");
+            case "среда":
+                System.out.println("среда");
+            case "четверг":
+                System.out.println("четверг");
+            case "пятница":
+                System.out.println("пятница");
+            case "суббота":
+                System.out.println("суббота");
+            case "воскресенье":
+                System.out.println("воскресенье");
+                break;
+            default:
+                System.out.println("это не день недели");
+        }
     }
-}
 ```
 Пример работы:
 
@@ -337,12 +332,13 @@ public void printDays(String x) {
 **Код реализации:**
 
 ````
-public String reverseListNums(int x) {
-    for (int i = x; i >= 0; i--) {
-        System.out.println(i);
+    public String reverseListNums(int x) {
+        StringBuilder result = new StringBuilder();
+        for (int i = x; i >= 0; i--) {
+            result.append(i).append(" ");
+        }
+        return result.toString().trim();
     }
-    return "";
-}
 ````
 **Пример работы:**
 ```
@@ -371,14 +367,13 @@ public String reverseListNums(int x) {
 **Код реализации:**
 
 ```
-public int pow(int x, int y) {
-    int i = x;
-    while (y > 1) {
-        y -= 1;
-        x *= i;
+    public int pow(int x, int y) {
+        int result = 1;
+        for (int i = 0; i < y; i++) {
+            result *= x;
+        }
+        return result;
     }
-    return x;
-}
 ```
 **Пример работы:**
 ```
@@ -401,20 +396,20 @@ public int pow(int x, int y) {
 **Код реализации:**
 
 ```
-public boolean equalNum(int x) {
-    int y = x % 10;
-    int z = 0;
-    while (x != 0) {
-        z = x % 10;
-        if (z == y) {
-            x /= 10;
+    public boolean equalNum(int x) {
+        if (x == 0) return true;
+
+        int lastDigit = x % 10;
+        int temp = x;
+
+        while (temp > 0) {
+            if (temp % 10 != lastDigit) {
+                return false;
+            }
+            temp /= 10;
         }
-        else {
-            return false;
-        }
+        return true;
     }
-    return true;
-}
 ```
 **Пример работы:**
 
@@ -435,14 +430,14 @@ public boolean equalNum(int x) {
 **Код реализации:**
 
 ```
-public void leftTriangle(int x) {
-    String star = "*";
-    String repeats = null;
-     for (int i = 1; i <= x; i++) {
-         repeats = star.repeat(i);
-         System.out.println(repeats);
-     }
-}
+    public void leftTriangle(int x) {
+        for (int i = 1; i <= x; i++) {
+            for (int j = 0; j < i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
 ```
 **Пример работы:**
 ```
@@ -475,42 +470,25 @@ public void leftTriangle(int x) {
 
 **Код реализации:**
 ```
-    public void guessGame() {
-        int user_try = 0;
-        Random rand = new Random();
-        int answer = rand.nextInt(0,10);
-        while (true) {
-            Scanner scanner = new Scanner(System.in);
-            System.out.print("Угадайте какая цифра от 0 до 9 была задана: ");
-            int user_input = scanner.nextInt();
+       public void guessGame() {
+        Random random = new Random();
+        int secretNumber = random.nextInt(10);
+        int attempts = 0;
+        int guess;
 
-            if (user_input == answer) {
-                user_try += 1;
-                if (user_try % 10 == 1 & user_try != 11) {
-                    System.out.println("Поздравляем, вы угадали число за " + user_try + " попытку");
-                    break;
-                }
+        do {
+            System.out.print("Введите число от 0 до 9: ");
+            guess = scanner.nextInt();
+            attempts++;
 
-                else if (user_try % 10 == 2 || user_try % 10 == 3 || user_try % 10 == 4 & user_try != 12  & user_try != 13  & user_try != 14) {
-                    System.out.println("Поздравляем, вы угадали число за " + user_try + " попытки");
-                    break;
-                }
-
-                else {
-                    System.out.println("Поздравляем, вы угадали число за " + user_try + " попыток!");
-                    break;
-                }
+            if (guess == secretNumber) {
+                System.out.println("Вы угадали!");
+            } else {
+                System.out.println("Вы не угадали, введите число от 0 до 9: ");
             }
+        } while (guess != secretNumber);
 
-            else if (user_input > 9 || user_input < 0) {
-                System.out.println("Вы ввели число, которого нет в выборе!");
-            }
-
-            else {
-                System.out.println("Вы не угадали, попробуйте ещё раз!");
-                user_try += 1;
-            }
-        }
+        System.out.println("Вы отгадали число за " + attempts + " попытки");
     }
 ```
 
@@ -550,16 +528,14 @@ public void leftTriangle(int x) {
 **Код реализации:**
 
 ```
-public int findLast(int[] arr, int x) {
-    int result = -1;
-    for (int el = arr.length - 1; el > 0; el--) {
-        if (arr[el] == x) {
-            result = el;
-            break;
+    public int findLast(int[] arr, int x) {
+        for (int i = arr.length - 1; i >= 0; i--) {
+            if (arr[i] == x) {
+                return i;
+            }
         }
+        return -1;
     }
-    return result;
-}
 ```
 **Пример работы:**
 ```
@@ -580,10 +556,21 @@ pos будет вставлено значение x.*
 **Код реализации:**
 
 ```
-public int[] add(int[] arr, int x, int pos) {
-    arr[pos] = x;
-    return arr;
-}
+    public int[] add(int[] arr, int x, int pos) {
+        if (pos < 0 || pos > arr.length) {
+            return arr.clone();
+        }
+
+        int[] result = new int[arr.length + 1];
+
+        System.arraycopy(arr, 0, result, 0, pos);
+
+        result[pos] = x;
+
+        System.arraycopy(arr, pos, result, pos + 1, arr.length - pos);
+
+        return result;
+    }
 ```
 **Пример работы:**
 
@@ -608,15 +595,13 @@ public int[] add(int[] arr, int x, int pos) {
 **Код реализации:**
 
 ```
-public void reverse(int[] arr) {
-    int[] new_arr = new int[arr.length];
-    int el = 0;
-    for (int rev_el = arr.length - 1; rev_el > -1; rev_el--) {
-        new_arr[el] = arr[rev_el];
-        el += 1;
+    public void reverse(int[] arr) {
+        for (int i = 0; i < arr.length / 2; i++) {
+            int temp = arr[i];
+            arr[i] = arr[arr.length - 1 - i];
+            arr[arr.length - 1 - i] = temp;
+        }
     }
-    System.out.print(Arrays.toString(new_arr));
-}
 ```
 **Пример работы:**
 
@@ -642,21 +627,14 @@ public void reverse(int[] arr) {
 **Код реализации:**
 
 ```
-public int[] concat(int[] arr1, int[] arr2) {
-    int index = 0;
-    int[] both_arr = new int[arr1.length + arr2.length];
-    
-    for (int el : arr1) {
-        both_arr[index] = el;
-        index++;
+    public int[] concat(int[] arr1, int[] arr2) {
+        int[] result = new int[arr1.length + arr2.length];
+
+        System.arraycopy(arr1, 0, result, 0, arr1.length);
+        System.arraycopy(arr2, 0, result, arr1.length, arr2.length);
+
+        return result;
     }
-    
-    for (int el : arr2) {
-        both_arr[index] = el;
-        index++;
-    }
-    return both_arr;
-}
 ```
 **Пример работы:**
 
@@ -681,23 +659,26 @@ public int[] concat(int[] arr1, int[] arr2) {
 **Код реализации:**
 
 ```
-public int[] deleteNegative(int[] arr) {
-    int index = 0;
-    int negative_count = 0;
-    for (int el : arr) {
-        if (el < 0) {
-            negative_count += 1;
+    public int[] deleteNegative(int[] arr) {
+        // Считаем количество неотрицательных элементов
+        int count = 0;
+        for (int num : arr) {
+            if (num >= 0) {
+                count++;
+            }
         }
-    }
-    int[] clear_arr = new int[arr.length - negative_count];
-    for (int el : arr) {
-        if (el > 0) {
-            clear_arr[index] = el;
-            index++;
+        
+        int[] result = new int[count];
+        int index = 0;
+        
+        for (int num : arr) {
+            if (num >= 0) {
+                result[index++] = num;
+            }
         }
+
+        return result;
     }
-    return clear_arr;
-}
 ```
 **Пример работы:**
 
